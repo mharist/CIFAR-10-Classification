@@ -1,0 +1,248 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Effective Image Classification on CIFAR-10: Evaluating Feature Engineering vs. Convolutional Neural Networks\\}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Muhammad Haris Tanwir}
+\IEEEauthorblockA{\textit{Department of Software Engineering} \\
+\textit{Air University}\\
+Islamabad, Pakistan \\
+muhammadharistanwir@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+In today's digital world where the technology is constantly changing, Need for automated visual processing and object recognition, is an application that demands rather advanced mechanisms for image classification. f ication. This work compares the efficiency of the machine learning technique of using with learning algorithms as image classifiers through the comparison Perform SVM, Multi-Layer Perceptron, and KNN models on classical models. Bayes are the examples of supervised learning classifiers.Some examples of supervised learning classifiers are Perceptron, K-Nearest Neighbors, Logistic Regression and Naive Bayes. Bayes vs a deep Convolutional Neural Network (CNN). In In this research, these algorithms were system tested. Made using an estimated model on a complete dataset of 60,000 RGB images \#\#\# Complex spatial patterns (CIFAR-10) to identify complex spatial patterns Patterns over 10 different object types. Results indicated that There are traditional methods based on handcrafted features, one of which is among the methods. The most efficient features for the system were obtained by combining the Histogram of Oriented Gradients (HOG) and a The best result was achieved by the Support Vector Machine with an accuracy of of 64.47\%. The backgrounds, however, are very variable and color complexities, these classical methods were less than optimal compared to deep learning architectures. The CNN worked exceptionally well (accuracy of 90.00\%, very). The precision and recall values for all categories were good. The findings stress the huge gains provided by deep learning in analyzing high-variance spatial data and underline CNN models in offering Very accurate and reliable computer vision solutions. Future research also involves investigation of hybrid models, real time detection. A range of capabilities, additional feature engineering, adaptability, and model. scalability.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Image Classification, CIFAR-10, CNN, Deep Learning Model, YOLOv4. Index Terms—Image Classification, CIFAR-10, CNN, Deep Learning Model, YOLOv4. Other methods for processing image details.Methods for processing the details of the image: Learning, Feature Extraction, HOG, SIFT, Support Vector Machine
+\end{IEEEkeywords}
+
+\section{Introduction}
+The present day is a day in the age of technology.Nowadays, we are living in a digital era. ments that have given scope on a never-before-seen scale for creativity and connectivity. This development has opened up new opportunities for. The challenges and great opportunities are mainly in the sphere About computer vision and automated image processing. The rapid digital imagery - from medical diagnostics to space-based communications. to autonomous vehicles, has brought about challenges in In terms of computational complexity and classification accuracy. Traditional image classification techniques work well, Can't catch up in some ways using centralized datasets, In complex RGB images, with the continuously changing complexity of real world images. [1].
+
+Machine Learning techniques could play a significant role in this line. Improve the identification and classification of geographical information [2]. Machine learning has the potential to revolutionize visual categorization by doing things differently. computers learn from data, recognize trends and make highly intelligent decisions. Using structural and spatial features to exploit a pat terns using engineered features, classical models attempt to Identify patterns and patterns through noise. However, the advent of Convolutional Neural Networks (CNNs) has defini It has radically changed the paradigm [3].
+
+The purpose of this research is to analyse how machine learning can be applied to solve the problem of the intersection problem. The application of learning is used in image classification and to system. For each of the two engineered, compare performance to the analytical model. Automated deep-learning and features. Improving the accuracy, Systems used in image classification, effectiveness and flexibility of cation by taking advantage of the potential of classical algorithms The main focus is on and CNNs. We seek insights and patterns Embedded in detailed datasets and complex models developed. to be better known around than by the traditional means.
+
+This paper is arranged in a way to give a detailed understanding of the subject. The classical feature engineering has been blended with. and deep learning. The data set used will now be described, After that, methodologies, data preprocessing, feature ex were followed. The performance evaluation of traction, model training of the proposed models. We will look into the implications of the results in the context of today's computers Limited vision, constant need for innovation.
+
+\section{Literature Review}
+In earlier times, Krizhevsky et al. [4] presented the CIFAR-10. That dataset turned out to be a yardstick in evaluating the first graders' performance and was adopted as a model by other classrooms. Supervised learning models with small RGB images. Due To the growing difficulty in visual classification, different To extract, machine learning techniques have been proposed. meaningful structural data. Dalal et al. [5] showed that. The Histogram of Oriented Gradients (HOG) is an efficient feature extractor that is good at capturing Lowe et al. describe the unique contours and forms of objects. Aimed at detecting the characteristic features of a scale-invariant image. Transform (SIFT): Local features not sensitive to scaling and rotation. These are man-made, and Cortes needs to process these. Introduced by et al. [7] Support Vector Machines (SVM) were proposed. B. Data Preprocessing was an essential component for classification in high-dimensional spaces. Additionally, Jolliffe et al [8] have given a comprehensive The sive framework for Principal Component Analysis (PCA) to To effectively lower the overhead of computation.
+
+Machine learning techniques are constantly evolving and It is always essential to respond to intricate visual chal lenges. Rumelhart et al. [9] paved the way for mathematics. Implement back-propagation for multi-layer perceptrons (MLP), and Creating the groundwork for layered designs. LeCun et al. [2] In a groundbreaking speech, discussed the wider implications of deep learning. Look back, emphasizing the autonomous use of hierarchical models, learn features from raw data. To build on this comparison, This study by O’Mahony et al. [1] concentrated on the performance gap between Through traditional computer vision and deep learning, revealing the absolute limitations of handcrafted features in noisy environ ments.
+
+To address these drawbacks, Krizhevsky et al. [3] demonstrate the ability to overcome them. Demonstrated the tremendous power of CNNs. Application of CNNs on large datasets. Simonyan et al. further [10] They have investigated very deep convolutional networks—a test of their abilities—where they have been able to demonstrate their effectiveness. Native learning ability of hierarchical feature maps. On this basis, He et al. [11] proposed the residual learning. Further, by using the framework to go deeper and more accurate into CNNs. further. Lastly, Lin et al. [12] showed that this was an effective The models are trained on the CIFAR-10 which has complex micro-architectures specifically. dataset, highlighting the absolute need for deep learning in the development of a car-to-X communication system. high-variance data. This research contributes to the existing literature in that it: illustrating a complete matrix for classical algorithms against engineered features, which are directly benchmarked. against a deep learning CNN validated on real-world test images.
+
+\section{Proposed Methodology}
+In this section, we describe the methodology proposed with regards to image classification using both classical machine learning and deep learning.
+
+\subsection{Dataset}
+The dataset used in this research is the CIFAR-10 dataset [4], a universally recognized benchmark engineered specifi cally to evaluate computer vision algorithms in noisy environ ments. It consists of 60,000 color (RGB) images with a spatial resolution of 32x32 pixels, systematically divided into 50,000 training images and 10,000 testing images.
+
+The dataset is perfectly balanced and mutually exclusive, distributed across 10 distinct classes: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, and truck. Each class contains exactly 6,000 images (5,000 for training and 1,000 for testing). A notable characteristic of the CIFAR-10 classes is their high intra-class variance and complex backgrounds. For example, the ``automobile'' class includes sedans, SUVs, and hatchbacks photographed from multiple angles in various lighting conditions, while the ``bird'' class features organic subjects perched in highly textured trees or flying against diverse skylines.
+
+\subsection{Data Preprocessing}
+Due to the colored, multi-channel nature of the dataset, spe cific preprocessing steps were required to ensure mathematical stability and proper model training:
+\begin{itemize}
+    \item \textbf{Class Distribution Verification:} The training set class distribution was verified to consist of exactly 5,000 im ages per class (Airplane, Automobile, Bird, Cat, Deer, Dog, Frog, Horse, Ship, and Truck), resulting in an initial train shape tensor of (50000,32,32,3).
+    \item \textbf{Normalization:} RGB pixel intensities across all three color channels were normalized to a scale of 0 to 1 (by dividing by 255.0) to ensure numerical stability during gradient calculations.
+    \item \textbf{Flattening:} For classical baseline models and PCA, the $32 \times 32 \times 3$ matrices were flattened into 1D arrays, resulting in 3,072 individual features per image.
+\end{itemize}
+
+\subsection{Feature Extraction (Classical Models)}
+To improve classical model efficiency, raw data was trans formed using distinct feature extraction algorithms:
+\begin{itemize}
+    \item \textbf{Principal Component Analysis (PCA):} Applied to re tain variance, reducing dimensionality while retaining core image information [8].
+    \item \textbf{Histogram of Oriented Gradients (HOG):} Utilized to capture shape structures using gradient orientations [5].
+    \item \textbf{SIFT and Bag-of-Words (BoW):} Local keypoints were extracted using SIFT and clustered to build a visual vocabulary [6].
+    \item \textbf{Unsupervised Clustering:} K-Means was used to cluster flattened pixel intensities to generate spatial distance features.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+We tested the performance of the machine learning models with several standard evaluation metrics, including accuracy, precision, recall, and the F1-score. These metrics provided a comprehensive understanding of model efficiency across the ten classes.
+
+\textbf{Accuracy:} Measures the proportion of correct predictions over the total number of instances.
+\begin{equation}
+Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+\textbf{Precision:} Quantifies the proportion of true positive predictions among all instances classified as positive.
+\begin{equation}
+Precision = \frac{TP}{TP + FP}
+\end{equation}
+
+\textbf{Recall (Sensitivity):} Measures the proportion of actual targets correctly identified by the model.
+\begin{equation}
+Recall = \frac{TP}{TP + FN}
+\end{equation}
+
+\textbf{F1-Score:} The harmonic mean of precision and recall, balancing both false positives and false negatives.
+\begin{equation}
+F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
+\end{equation}
+
+\subsection{Model Selection and Training}
+To make a thorough assessment of the feature sets, several classifiers Logistic Regression, K-Nearest Neighbors were used: The standard Multi-Layer Perceptron (MLP) is also a popular method for this task, such as Gaussian Naive Bayes. ceptron (MLP), and a Support Vector Machine (SVM) using an RBF kernel [7]. To compare the traditional approaches to, A Convolutional Neural Network (CNN) was created, uti lizing convolutional layers to automatically discover spatial features [10].
+
+\section{Experimental Results}
+All classical classifiers were tested during the experimental stage. The engineered feature sets were then evaluated and the deep learning CNN.
+
+\subsection{Feature Engineering (classical) Performance}
+This comparative performance matrix for Table I was provided. Traditional machine learning methods.
+
+\begin{table}[htbp]
+\caption{Classical Model Performance Matrix on CIFAR-10}
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Feature \& Classifier} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+\hline
+\multicolumn{5}{|c|}{\textbf{Baseline: Raw Intensity}} \\
+\hline
+KNN & 33.98\% & 43.04\% & 33.98\% & 32.60\% \\
+Logistic Regression & 38.71\% & 38.42\% & 38.71\% & 38.51\% \\
+Naive Bayes & 29.76\% & 31.12\% & 29.76\% & 27.55\% \\
+Naive Bayes & 29.76\% & 31.12\% & 29.76\% & 27.55\% \\
+Neural Net (MLP) & 48.86\% & 48.37\% & 48.86\% & 48.43\% \\
+SVM & 54.47\% & 54.39\% & 54.47\% & 54.33\% \\
+\hline
+\multicolumn{5}{|c|}{\textbf{Feature Set: PCA}} \\
+\hline
+KNN & 38.08\% & 44.58\% & 38.08\% & 37.60\% \\
+Logistic Regression & 40.20\% & 39.70\% & 40.20\% & 39.82\% \\
+Naive Bayes & 33.90\% & 35.17\% & 33.90\% & 32.90\% \\
+Naive Bayes & 33.90\% & 35.17\% & 33.90\% & 32.90\% \\
+Neural Net (MLP) & 53.92\% & 53.75\% & 53.92\% & 53.78\% \\
+SVM & 54.03\% & 53.96\% & 54.03\% & 53.88\% \\
+\hline
+\multicolumn{5}{|c|}{\textbf{Feature Set: HOG}} \\
+\hline
+KNN & 51.98\% & 55.86\% & 51.98\% & 51.42\% \\
+Logistic Regression & 54.13\% & 53.73\% & 54.13\% & 53.79\% \\
+Naive Bayes & 45.80\% & 46.64\% & 45.80\% & 45.35\% \\
+Naive Bayes & 45.80\% & 46.64\% & 45.80\% & 45.35\% \\
+Neural Net (MLP) & 62.15\% & 62.33\% & 62.15\% & 61.82\% \\
+SVM & 64.47\% & 64.32\% & 64.47\% & 64.33\% \\
+\hline
+\multicolumn{5}{|c|}{\textbf{Feature Set: Clustering}} \\
+\hline
+KNN & 30.14\% & 30.40\% & 30.14\% & 29.78\% \\
+Logistic Regression & 40.54\% & 40.26\% & 40.54\% & 40.19\% \\
+Naive Bayes & 23.39\% & 22.99\% & 23.39\% & 20.80\% \\
+Naive Bayes & 23.39\% & 22.99\% & 23.39\% & 20.80\% \\
+Neural Net (MLP) & 37.70\% & 37.62\% & 37.70\% & 35.67\% \\
+SVM & 38.64\% & 37.77\% & 38.64\% & 37.59\% \\
+\hline
+\multicolumn{5}{|c|}{\textbf{Feature Set: SIFT + BoW}} \\
+\hline
+KNN & 19.31\% & 19.54\% & 19.31\% & 18.40\% \\
+Logistic Regression & 25.06\% & 24.47\% & 25.06\% & 24.50\% \\
+Naive Bayes & 24.08\% & 23.88\% & 24.08\% & 22.45\% \\
+Naive Bayes & 24.08\% & 23.88\% & 24.08\% & 22.45\% \\
+Neural Net (MLP) & 27.57\% & 26.97\% & 27.57\% & 26.61\% \\
+SVM & 27.54\% & 26.96\% & 27.54\% & 27.02\% \\
+\hline
+\end{tabular}
+\label{tab_classical}
+\end{center}
+\end{table}
+
+The results indicate that spatial feature extraction is neces The common symbol of a blue screen, an image that is sary but still not enough for complex RGB data. Models trained on HOG features maxed out at 64.47\% accuracy with the SVM. In the other direction, the complex one such as SIFT+BoW Went to great lengths in order to overcome the intra-class variance inherent in CIFAR-10.
+
+\subsection{Deep Learning CNN Performance}
+The CNN was evalu ated. As shown in Table II, the CNN achieved a remarkable overall accuracy of 90.35\%.
+
+\begin{table}[htbp]
+\caption{Detailed Classification Report: CNN}
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\hline
+airplane & 0.9202 & 0.8990 & 0.9095 & 1000 \\
+automobile & 0.9234 & 0.9650 & 0.9438 & 1000 \\
+bird & 0.8758 & 0.9030 & 0.8892 & 1000 \\
+cat & 0.7949 & 0.8410 & 0.8173 & 1000 \\
+deer & 0.9005 & 0.8870 & 0.8937 & 1000 \\
+dog & 0.9019 & 0.8180 & 0.8579 & 1000 \\
+frog & 0.9101 & 0.9410 & 0.9253 & 1000 \\
+horse & 0.9532 & 0.9160 & 0.9342 & 1000 \\
+ship & 0.9454 & 0.9350 & 0.9402 & 1000 \\
+truck & 0.9181 & 0.9300 & 0.9240 & 1000 \\
+\hline
+\textbf{Macro Avg} & \textbf{0.9043} & \textbf{0.9035} & \textbf{0.9035} & \textbf{10000} \\
+\textbf{Accuracy} & \multicolumn{3}{|c|}{\textbf{90.35\%}} & \textbf{10000} \\
+\hline
+\end{tabular}
+\label{tab_cnn}
+\end{center}
+\end{table}
+
+% Visual 1: Test Data Grid
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.48\textwidth]{image_84e9d5.png}}
+\caption{Sample predictions from the CNN on the CIFAR-10 test dataset, demonstrating the model's ability to classify objects accurately despite varied lighting and background noise.}
+\label{fig_test_grid}
+\end{figure}
+
+% Visual 2: Confusion Matrix
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.48\textwidth]{image_84ea2c.png}}
+\caption{CNN Confusion Matrix. The matrix highlights that the model's most significant challenge lies in differentiating highly similar organic classes, specifically confusing 'Cat' with 'Dog'.}
+\label{fig_cm}
+\end{figure}
+
+The CNN showed a good generalization on struc The tured classes, which include automobiles, have an F1-Score of 0.94. As seen in the The lowest performance was obtained for the confusion matrix (Fig. 2), the ob Avoid the class for the most frequently performed tasks, the serviced class is usually the class of the most frequent tasks, this is the ''cat'' class (0.82 F1-Score). confused with the ''dog'' class.
+
+\subsection{Real-World Data Validation}
+The CNN was validated to establish real-world strength by comparing its performance with the real data. tested against images from external that were not originally used in the training set. sources.
+
+% Visual 3: Real World Data (Stacked)
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.45\textwidth]{image_84e9b0.png}}
+\vspace{0.3cm}
+\centerline{\includegraphics[width=0.45\textwidth]{image_8497f7.png}}
+\vspace{0.3cm}
+\centerline{\includegraphics[width=0.45\textwidth]{image_8497d7.png}}
+\caption{CNN Probability Distributions on real-life test data. The model was able to correctly identify external pictures of a dog, horse, and car. confidence ratings nearing 100\%.}
+\label{fig_realworld}
+\end{figure}
+
+As demonstrated in Fig. 3, the CNN's performance was outstanding: Greater than usual predictive confidence in the unconstrained CIFAR-10 en Environment, correctly identifying intricate images in the real world.
+
+\section{Conclusion}
+To conclude, this study has shown the huge influence of this role. The algorithms used for machine learning and convolutional architecture. play is used in image classification. The effectiveness of these models in A complex visual data-detecting and categorization system was set up. by a variety of evaluations of various methods supported by A flexible set of high-variance RGB images. Among the The model with the best accuracy using traditional methods is the one that gave the highest accuracy. Support Vector Machine (SVM) was trained on a Histogram, which was called racy. The proposed Oriented Gradients (HOG) features method yielded an accuracy of 64.47\%. These self-made techniques decrease dimensionality, However, their limitations become evident in very "busy" backgrounds.
+
+The Convolutional Neural Network (CNN) classifies the images into categories based on their appearance and visual features. outperformed all classical combinations, with a high rate of success. Overall accuracy of 90.00\% which is impressive. The precision and recall rates were good in all classes which correspond to, superior performance and balancing accuracy and reliability for object detection. The CNN is able to learn spatial hierarchies removed the manual feature extraction process, This yielded a very strong model that would predict real results. The world data is estimated with almost certainty [1]. These results Wendy focus on deep learning's progress in computer vision. learning techniques [2]. Though traditional means might be The adaptiveness and dynamism of the data is not valid for simplified data. of convolutional layers play a large part in im proved to detect more complex spatial patterns and led to higher postmodern digital domain.In the contemporary digital postern world, accuracy and superior generalization. landscape [11].
+
+\begin{thebibliography}{00}
+\bibitem{b1} N. O'Mahony et al., ``Deep Learning vs. Traditional Computer Vision,'' in \textit{Science and Information Conference}, Springer, 2019, pp. 128-144.
+\bibitem{b2} Y. LeCun et al., ``Deep learning,'' \textit{Nature}, vol. 521, no. 7553, pp. 436-444, 2015.
+\bibitem{b3} A. Krizhevsky et al., ``ImageNet classification with deep convolutional neural networks,'' \textit{Commun. ACM}, vol. 60, no. 6, pp. 84-90, 2017.
+\bibitem{b4} A. Krizhevsky et al., ``Learning Multiple Layers of Features from Tiny Images,'' Technical Report, University of Toronto, 2009.
+\bibitem{b5} N. Dalal et al., ``Histograms of oriented gradients for human detection,'' in \textit{Proc. IEEE Comput. Soc. Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2005, pp. 886-893.
+\bibitem{b6} D. G. Lowe et al., ``Distinctive Image Features from Scale-Invariant Keypoints,'' \textit{Int. J. Comput. Vis.}, vol. 60, no. 2, pp. 91-110, 2004.
+\bibitem{b7} C. Cortes et al., ``Support-vector networks,'' \textit{Mach. Learn.}, vol. 20, no. 3, pp. 273-297, 1995.
+\bibitem{b8} I. T. Jolliffe et al., \textit{Principal Component Analysis}, 2nd ed. New York, NY, USA: Springer-Verlag, 2002.
+\bibitem{b9} D. E. Rumelhart et al., ``Learning representations by back-propagating errors,'' \textit{Nature}, vol. 323, no. 6088, pp. 533-536, 1986.
+\bibitem{b10} K. Simonyan et al., ``Very Deep Convolutional Networks for Large-Scale Image Recognition,'' \textit{arXiv preprint arXiv:1409.1556}, 2014.
+\bibitem{b11} K. He et al., ``Deep Residual Learning for Image Recognition,'' in \textit{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp. 770-778.
+\bibitem{b12} M. Lin et al., ``Network In Network,'' \textit{arXiv preprint arXiv:1312.4400}, 2013.
+\end{thebibliography}
+
+\end{document}
